@@ -28,5 +28,6 @@ export const THUMBS: Record<GameId, readonly string[]> = {
   velha: frames('velha', 3),
   pife: frames('pife', 3),
   race: frames('race', 3),
-  bruxo: frames('bruxo', 3)
+  bruxo: frames('bruxo', 3),
+  ultima: frames('ultima', 3)
 }

@@ -1,10 +1,10 @@
 /**
- * Pontos de carga lazy dos jogos: Pixi, GSAP, Three.js, os tabuleiros (xadrez, damas, Magnata), a mesa do truco, a batalha naval, o Mistério, a sinuca, o Stop, a Velha ao quadrado, o pife e o áudio só entram no bundle quando um jogo abre.
+ * Pontos de carga lazy dos jogos: Pixi, GSAP, Three.js, os tabuleiros (xadrez, damas, Magnata), a mesa do truco, a batalha naval, o Mistério, a sinuca, o Stop, a Velha ao quadrado, o pife, a Última Carta e o áudio só entram no bundle quando um jogo abre.
  */
 import type { BrawlSceneProps } from './brawl/scene'
 import type { RaceSceneProps } from './race/scene'
 import type { ShooterSceneProps } from './shooter/contract'
-import type { BruxoSceneProps, CheckersSceneProps, ChessSceneProps, GameAudio, GolfSceneProps, MysterySceneProps, NavalSceneProps, PokerSceneProps, PoolSceneProps, StopSceneProps, TrucoSceneProps, TycoonSceneProps, VelhaSceneProps, PifeSceneProps } from './contract'
+import type { BruxoSceneProps, CheckersSceneProps, ChessSceneProps, GameAudio, GolfSceneProps, MysterySceneProps, NavalSceneProps, PokerSceneProps, PoolSceneProps, StopSceneProps, TrucoSceneProps, TycoonSceneProps, VelhaSceneProps, PifeSceneProps, UltimaSceneProps } from './contract'
 import type { ComponentType } from 'react'
 import { loadChunk } from '../version'
 
@@ -30,6 +30,10 @@ export const loadCheckersScene = (): Promise<{ default: ComponentType<CheckersSc
 /** mesa do pife (HTML, sem biblioteca de desenho) */
 export const loadPifeScene = (): Promise<{ default: ComponentType<PifeSceneProps> }> =>
   import('./pife/scene').then((m) => ({ default: m.PifeScene }))
+
+/** mesa da Última Carta (HTML, sem biblioteca de desenho) */
+export const loadUltimaScene = (): Promise<{ default: ComponentType<UltimaSceneProps> }> =>
+  import('./ultima/scene').then((m) => ({ default: m.UltimaScene }))
 
 /** Velha ao quadrado (SVG, sem biblioteca de desenho) */
 export const loadVelhaScene = (): Promise<{ default: ComponentType<VelhaSceneProps> }> =>

@@ -15,6 +15,7 @@ import { DEFAULT_TYCOON_OPTIONS } from '../src/shared/games/tycoon/types'
 import { buildOptions, CATALOG, CATALOG_LIST, defaultValues, FILTERS, matchesFilter, summarize, type OptionValues } from '../src/web/ui/games/catalog'
 import { THUMBS } from '../src/web/ui/games/thumbs'
 import { DEFAULT_VELHA_OPTIONS } from '../src/shared/games/velha/types'
+import { DEFAULT_ULTIMA_OPTIONS } from '../src/shared/games/ultima/types'
 import { DEFAULT_RACE_OPTIONS } from '../src/shared/games/race/types'
 
 const DEFAULTS: Record<GameId, unknown> = {
@@ -33,7 +34,8 @@ const DEFAULTS: Record<GameId, unknown> = {
   velha: DEFAULT_VELHA_OPTIONS,
   pife: {},
   race: DEFAULT_RACE_OPTIONS,
-  bruxo: DEFAULT_CHESS_OPTIONS
+  bruxo: DEFAULT_CHESS_OPTIONS,
+  ultima: DEFAULT_ULTIMA_OPTIONS
 }
 
 const accepts = (id: GameId, options: unknown): boolean => !isGameError(GAMES[id]!.parseOptions(options))
@@ -102,6 +104,8 @@ describe('catálogo de jogos', () => {
     expect(summarize('poker', DEFAULT_POKER)).toBe("Hold'em, 30 minutos, recompra")
     expect(summarize('truco', { players: 6 })).toBe('3x3, até 30 pontos, com flor')
     expect(summarize('chess', { minutes: 0 })).toBe('sem relógio')
+    expect(summarize('ultima', DEFAULT_ULTIMA_OPTIONS)).toBe('compra uma')
+    expect(summarize('ultima', { sevenSwap: true, zeroRotate: true, drawMode: 'ate-achar' })).toBe('7 troca de mão, 0 gira as mãos, compra até achar')
     expect(summarize('race', DEFAULT_RACE_OPTIONS)).toBe('A Sala, 5 voltas, 3 robôs')
   })
 

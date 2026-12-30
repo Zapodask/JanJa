@@ -27,8 +27,8 @@ const OUT_H = 360
 const QUALITY = 0.78
 const MAX_KB = 45
 
-type GameId = 'poker' | 'golf' | 'chess' | 'checkers' | 'tycoon' | 'truco' | 'shooter' | 'brawl' | 'naval' | 'mystery' | 'pool' | 'stop' | 'velha' | 'pife' | 'race' | 'bruxo'
-const ORDER: GameId[] = ['poker', 'golf', 'chess', 'checkers', 'tycoon', 'truco', 'shooter', 'brawl', 'naval', 'mystery', 'pool', 'stop', 'velha', 'pife', 'race', 'bruxo']
+type GameId = 'poker' | 'golf' | 'chess' | 'checkers' | 'tycoon' | 'truco' | 'shooter' | 'brawl' | 'naval' | 'mystery' | 'pool' | 'stop' | 'velha' | 'pife' | 'race' | 'bruxo' | 'ultima'
+const ORDER: GameId[] = ['poker', 'golf', 'chess', 'checkers', 'tycoon', 'truco', 'shooter', 'brawl', 'naval', 'mystery', 'pool', 'stop', 'velha', 'pife', 'race', 'bruxo', 'ultima']
 
 interface Frame {
   /** o que este quadro mostra (vai para o relatório) */
@@ -526,6 +526,37 @@ const PLANS: Record<GameId, Frame[]> = {
       run: async (page) => {
         await settle(page, 800)
         await ev(page, `for (let i = 0; i < 80; i++) { const s = window.__velha.state(); if (s.result || s.pos.small.filter((x) => x !== null).length >= 5) break; window.__velha.random(1) }`)
+        await sleep(500)
+      }
+    }
+  ],
+  ultima: [
+    {
+      what: 'Última Carta, mesa de 4 na sua vez',
+      url: '/dev/ultima?n=4&seed=5&bot=0&sete=1&zero=1',
+      run: async (page) => {
+        await settle(page, 800)
+        await lab(page, '__ultima', 'auto(4)')
+        await sleep(3000)
+      }
+    },
+    {
+      what: 'Última Carta, mesa cheia de 10',
+      url: '/dev/ultima?n=10&seed=8&bot=0&compra=ate-achar',
+      run: async (page) => {
+        await settle(page, 800)
+        await lab(page, '__ultima', 'auto(20)')
+        await sleep(3000)
+      }
+    },
+    {
+      what: 'Última Carta, escolhendo a cor do coringa',
+      url: '/dev/ultima?n=5&seed=3&bot=0',
+      run: async (page) => {
+        await settle(page, 800)
+        await lab(page, '__ultima', "hand(['x-coringa.1', 'r-7.1', 'r-pula.1', 'b-3.1', 'b-inverte.2', 'g-mais2.1', 'y-9.2'])")
+        await sleep(300)
+        await page.click('.ul-card[aria-label^="Coringa"]')
         await sleep(500)
       }
     }

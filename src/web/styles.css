@@ -773,6 +773,50 @@ button.link:hover:not(:disabled) { --fg: var(--paper); }
 .pf-hand-card.lifted { transition: none; z-index: 3; }
 @media (prefers-reduced-motion: reduce) { .pf-in { animation: none; } .pf-hand-card { transition: none; } }
 
+/* Última Carta: a mesa e as pilhas do pife; placas em volta (layout.ts), o anel mostra o sentido e a cor que vale */
+.ul-plate { box-shadow: none; width: max-content; min-width: 104px; max-width: 170px; }
+.ul-plate.acting { box-shadow: 0 0 0 2px rgba(255, 201, 74, 0.35); }
+.ul-plate.won { border-color: var(--lamp); }
+.ul-plate.away { opacity: 0.65; }
+.ul-plate.compact { min-width: 0; max-width: 96px; padding: 4px 6px; gap: 2px; font-size: 13px; }
+.ul-plate .pf-mini-hand small { color: var(--dust); font-size: 11px; }
+.ul-backs { display: flex; padding-right: 8px; }
+.ul-backs .pf-card { margin-right: -8px; filter: none; }
+.ul-catch { position: absolute; top: calc(100% + 4px); height: 32px; padding: 0 12px; z-index: 6; --bg: var(--off); --bg-h: #ff9184; --bd: var(--off); --bd-h: #ff9184; --fg: var(--wall); font-weight: 700; }
+.ul-bubble { z-index: 5; }
+.ul-bubble.below { bottom: auto; top: calc(100% + 6px); }
+.ul-bubble.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--paper); }
+.ul-bubble.left { left: 0; transform: none; }
+.ul-bubble.right { left: auto; right: 0; transform: none; }
+.ul-bubble.left::after { left: 24px; }
+.ul-bubble.right::after { left: auto; right: 24px; }
+.ul-center { top: 44%; }
+.ul-table { position: relative; padding: 18px 34px 22px; }
+.ul-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ul-ring path { fill: none; stroke: currentColor; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.ul-ring .tip { fill: currentColor; stroke: none; }
+.ul-top { color: var(--paper); }
+.ul-color { display: flex; align-items: center; gap: 5px; }
+.ul-color i { width: 10px; height: 10px; border-radius: 2px; }
+.ul-win { font-size: 24px; color: var(--lamp); }
+.ul-rules { opacity: 0.8; }
+.ul-pick { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 20px; max-width: calc(100% - 24px); border-radius: var(--r-panel); background: var(--sofa); border: 1px solid var(--lamp); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.ul-pick strong { font-size: 20px; }
+.ul-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ul-colors button { min-width: 112px; height: 56px; justify-content: center; --bd: transparent; --bd-h: var(--paper); --fg: var(--wall); font-weight: 700; }
+.ul-targets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 420px; }
+.ul-targets small { color: var(--dust); margin-left: 4px; }
+.ul-say { --bg: var(--off); --bg-h: #ff9184; --bd: var(--off); --bd-h: #ff9184; --fg: var(--wall); font-weight: 800; }
+.ul-mine { padding: 4px 10px; border-radius: var(--r-ctl); background: var(--paper); color: var(--wall); font-size: 15px; animation: pop 0.16s var(--ease) both; }
+.ul-hand { display: flex; flex-direction: column; align-items: center; }
+.ul-hand .pf-hand + .pf-hand { margin-top: calc(var(--cw) * -0.75); }
+.ul-hand.my-turn .ul-card:not(.can) .pf-card { filter: brightness(0.5) saturate(0.7); }
+.ul-card:not(.can) { cursor: default; }
+.ul-hand:not(.my-turn) .ul-card:hover, .ul-card:not(.can):hover { transform: none; }
+.ul-card.can { transform: translateY(-8px); }
+.ul-card.can:hover, .ul-card.can:focus-visible, .ul-card.sel { transform: translateY(-16px); }
+@media (prefers-reduced-motion: reduce) { .ul-mine { animation: none; } }
+
 /* truco: mesa de feltro, placas em volta, cartas jogadas na frente de cada um, a sua mão embaixo. --cw = largura da carta */
 .tr-wrap { position: relative; display: flex; width: 100%; height: 100%; container-type: inline-size; }
 .tr-scene { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; background: var(--wall); }

@@ -21,6 +21,7 @@ import { DEFAULT_SHOOTER_OPTIONS, KILL_LIMITS, MATCH_MINUTES, MAX_BOTS as SHOOTE
 import { DEFAULT_TRUCO_OPTIONS } from '../../../shared/games/truco/types'
 import { DEFAULT_TYCOON_OPTIONS } from '../../../shared/games/tycoon/types'
 import { DEFAULT_VELHA_OPTIONS } from '../../../shared/games/velha/types'
+import { DEFAULT_ULTIMA_OPTIONS, rulesText, type UltimaOptions } from '../../../shared/games/ultima/types'
 import { TRACK_DEFS } from '../../../shared/games/race/tracks'
 import { DEFAULT_RACE_OPTIONS, MAX_BOTS as RACE_MAX_BOTS, RACE_LAPS } from '../../../shared/games/race/types'
 
@@ -724,6 +725,60 @@ const ENTRIES: Omit<GameEntry, 'channel'>[] = [
     controls: [{ kind: 'segment', key: 'minutes', label: 'Relógio de cada um', icon: 'clock', choices: CLOCK_CHOICES }],
     defaults: () => ({ ...DEFAULT_CHESS_OPTIONS }),
     summary: clockSummary
+  },
+  {
+    id: 'ultima',
+    name: 'Última Carta',
+    title: 'Última Carta',
+    icon: 'cards',
+    line: 'Combine cor ou número e fique sem cartas',
+    description:
+      'Última Carta para 2 a 10 pessoas. Cada um recebe 7 cartas e joga uma da mesma cor, do mesmo número ou um coringa. Pula, inverte, +2 e +4 atrapalham os outros. Quem ficar sem cartas primeiro ganha.',
+    how: [
+      { icon: 'cards', text: 'Jogue uma carta da mesma cor, do mesmo número ou um coringa. Não tem? Compre do monte.' },
+      { icon: 'warn', text: 'Ficou com uma carta? Aperte Última! Se esquecer e alguém denunciar, você compra 2.' },
+      { icon: 'crown', text: 'Ganha quem ficar sem cartas primeiro.' }
+    ],
+    category: 'cartas',
+    quick: true,
+    people: '2 a 10 pessoas',
+    time: '10 min',
+    bots: false,
+    openLabel: 'Abrir mesa',
+    controls: [
+      {
+        kind: 'segment',
+        key: 'drawMode',
+        label: 'Não tem carta que serve',
+        icon: 'plus',
+        choices: [
+          { value: 'uma', label: 'Compra uma', sub: 'Padrão. Se servir, pode jogar; senão, passa a vez' },
+          { value: 'ate-achar', label: 'Compra até achar', sub: 'Vai comprando até vir uma que serve, e joga ela' }
+        ]
+      },
+      {
+        kind: 'switch',
+        key: 'sevenSwap',
+        label: '7 troca de mão',
+        icon: 'users',
+        on: 'Ligado',
+        off: 'Desligado',
+        onSub: 'Quem joga um 7 escolhe alguém e troca todas as cartas',
+        offSub: 'O 7 é um número comum'
+      },
+      {
+        kind: 'switch',
+        key: 'zeroRotate',
+        label: '0 gira as mãos',
+        icon: 'dice',
+        on: 'Ligado',
+        off: 'Desligado',
+        onSub: 'Num 0, cada um passa a mão inteira para o próximo',
+        offSub: 'O 0 é um número comum'
+      }
+    ],
+    defaults: () => ({ ...DEFAULT_ULTIMA_OPTIONS }),
+    summary: (v) => rulesText(v as unknown as UltimaOptions)
   }
 ]
 

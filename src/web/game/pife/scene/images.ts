@@ -4,7 +4,8 @@ import { artKey, backSprite, cardSprite } from './art'
 
 const cache = new Map<string, string>()
 
-function toUrl(s: Sprite): string {
+/** sprite em PNG (data: URL); quem chama guarda o resultado */
+export function toUrl(s: Sprite): string {
   const w = s[0].length
   const h = s.length
   const cv = document.createElement('canvas')

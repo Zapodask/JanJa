@@ -63,6 +63,7 @@ chore(release): helper 0.1.3
 | `stop` | Stop (adedonha): letras, categorias, conferência, HUD |
 | `velha` | Velha ao quadrado: regras, tabuleiro, HUD |
 | `pife` | pife: regras, jogos e batida, mesa, HUD |
+| `ultima` | Última Carta: regras, regras da casa, cartas, mesa, HUD |
 | `tour` | tour guiado |
 | `jan` | o mascote Jan |
 | `ui` | visual geral, tela inicial, componentes |

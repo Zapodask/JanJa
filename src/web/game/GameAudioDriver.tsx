@@ -12,6 +12,7 @@ import type { TrucoEvent } from '../../shared/games/truco/types'
 import type { TycoonEvent } from '../../shared/games/tycoon/types'
 import type { VelhaEvent } from '../../shared/games/velha/types'
 import type { PifeEvent } from '../../shared/games/pife/types'
+import type { UltimaEvent } from '../../shared/games/ultima/types'
 import type { GameId } from '../../shared/games/protocol'
 import { BRAWL_SFX, RACE_SFX, SHOOTER_SFX, type GameAudio, type MusicTrack, type RawEventBatch, type SfxName } from './contract'
 import { sfxGate, type SfxBus } from './shooter/sfxBus'
@@ -32,6 +33,8 @@ import {
   velhaSfxForEvent,
   pifeSfxForEvent,
   pifeTrackForEvent,
+  ultimaSfxForEvent,
+  ultimaTrackForEvent,
   velhaTrackForEvent,
   navalTrackForEvent,
   golfSfxForEvent,
@@ -67,6 +70,7 @@ function cueFor(gameId: GameId, ev: unknown): SfxCue | null {
   if (gameId === 'stop') return stopSfxForEvent(ev as StopEvent)
   if (gameId === 'velha') return velhaSfxForEvent(ev as VelhaEvent)
   if (gameId === 'pife') return pifeSfxForEvent(ev as PifeEvent)
+  if (gameId === 'ultima') return ultimaSfxForEvent(ev as UltimaEvent)
   return sfxForEvent(ev as PokerEvent)
 }
 
@@ -82,6 +86,7 @@ function trackFor(gameId: GameId, ev: unknown): MusicTrack | null {
   if (gameId === 'stop') return stopTrackForEvent(ev as StopEvent)
   if (gameId === 'velha') return velhaTrackForEvent(ev as VelhaEvent)
   if (gameId === 'pife') return pifeTrackForEvent(ev as PifeEvent)
+  if (gameId === 'ultima') return ultimaTrackForEvent(ev as UltimaEvent)
   return trackForEvent(ev as PokerEvent)
 }
 

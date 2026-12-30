@@ -62,11 +62,12 @@
 - **Música chiptune original**, em três faixas que mudam com o jogo e abaixam sozinhas quando alguém fala.
 - **Atalhos:** `P` passa ou paga, `A` aumenta, `D` desiste, `H` mostra a tabela de mãos, `G` destaca uma TV.
 
-### E mais dez jogos
+### E mais onze jogos
 
 Todos na mesma sala, desenhados em código e com as regras rodando no servidor:
 
 - **Truco** gaudério: baralho de 40 com manilha, partida até 30, envido e flor, em 1x1, 2x2 ou 3x3.
+- **Última Carta**, de 2 a 10 pessoas: combine cor ou número e fique sem cartas primeiro, com regras da casa para ligar (7 troca de mão, 0 gira as mãos, comprar uma ou até achar).
 - **Sinuca** (bola 8) com física de verdade e linha de mira.
 - **Mini-golfe** em 3D, com todo mundo tacando ao mesmo tempo.
 - **Xadrez** e **damas** brasileiras, com relógio, para dois.

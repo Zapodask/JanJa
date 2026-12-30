@@ -13,6 +13,7 @@ import { trucoGame } from './truco'
 import { tycoonGame } from './tycoon'
 import { velhaGame } from './velha'
 import { pifeGame } from './pife'
+import { ultimaGame } from './ultima'
 import { raceGame } from './race'
 import type { GameId } from './protocol'
 import type { AnyGame } from './types'
@@ -37,5 +38,6 @@ export const GAMES: GameRegistry = {
   velha: velhaGame,
   pife: pifeGame,
   race: raceGame,
-  bruxo: bruxoGame
+  bruxo: bruxoGame,
+  ultima: ultimaGame
 }

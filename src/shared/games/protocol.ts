@@ -7,7 +7,7 @@ import { z } from 'zod'
  * tipa do lado do cliente (ex.: PokerView/PokerEvent).
  */
 
-export const GAME_IDS = ['poker', 'golf', 'chess', 'checkers', 'tycoon', 'truco', 'shooter', 'brawl', 'naval', 'mystery', 'pool', 'stop', 'velha', 'pife', 'race', 'bruxo'] as const
+export const GAME_IDS = ['poker', 'golf', 'chess', 'checkers', 'tycoon', 'truco', 'shooter', 'brawl', 'naval', 'mystery', 'pool', 'stop', 'velha', 'pife', 'race', 'bruxo', 'ultima'] as const
 export const GameIdSchema = z.enum(GAME_IDS)
 export type GameId = z.infer<typeof GameIdSchema>
 

@@ -11,6 +11,7 @@ import type { TrucoEvent } from '../../shared/games/truco/types'
 import type { TycoonEvent } from '../../shared/games/tycoon/types'
 import type { VelhaEvent } from '../../shared/games/velha/types'
 import type { PifeEvent } from '../../shared/games/pife/types'
+import type { UltimaEvent } from '../../shared/games/ultima/types'
 import type { Card, LegalAction, PokerAction, PokerEvent, PokerMode, PokerView } from '../../shared/games/poker/types'
 import type { MusicTrack, Rect, SfxName } from './contract'
 
@@ -232,6 +233,35 @@ export function pifeSfxForEvent(ev: PifeEvent): SfxCue | null {
 }
 
 export function pifeTrackForEvent(ev: PifeEvent): MusicTrack | null {
+  if (ev.type === 'start') return 'calma'
+  if (ev.type === 'end') return 'vitoria'
+  return null
+}
+
+/** Som de um evento da Última Carta: carta na mesa, compra, troca de mãos, aviso, denúncia e o fim. */
+export function ultimaSfxForEvent(ev: UltimaEvent): SfxCue | null {
+  switch (ev.type) {
+    case 'start':
+    case 'reshuffle':
+    case 'swap':
+    case 'rotate':
+      return { name: 'shuffle' }
+    case 'play':
+      return { name: 'flip' }
+    case 'draw':
+      return ev.count ? { name: 'deal' } : null
+    case 'ultima':
+      return { name: 'check' }
+    case 'caught':
+      return { name: 'chip', count: 2 }
+    case 'end':
+      return { name: 'podium' }
+    default:
+      return null
+  }
+}
+
+export function ultimaTrackForEvent(ev: UltimaEvent): MusicTrack | null {
   if (ev.type === 'start') return 'calma'
   if (ev.type === 'end') return 'vitoria'
   return null

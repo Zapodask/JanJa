@@ -16,6 +16,7 @@
  * /dev/naval (NavalLab): batalha naval contra um bot; /dev/mystery (MysteryLab): Mistério com bots;
  * /dev/pool (PoolLab): sinuca contra um bot; /dev/stop (StopLab): Stop com bots;
  * /dev/pife (PifeLab): pife com bots (`?n=4`, `window.__pife`);
+ * /dev/ultima (UltimaLab): Última Carta com bots (`?n=10&sete=1&zero=1&compra=ate-achar`, `window.__ultima`);
  * /dev/corrida (RaceLab): a Corrida na Sala com robôs, sem rede (`?pista=quintal&bots=3&voltas=3&nivel=dificil&ver=1`, `window.__corrida`);
  * /dev/velha (VelhaLab): Velha ao quadrado contra um bot de lances aleatórios (`?bot=0&min=5`, `window.__velha`).
  */
@@ -43,5 +44,6 @@ export const DEV_ROUTES: DevRoute[] = [
   { path: '/dev/stop', load: () => import('./StopLab').then((m) => ({ default: m.StopLab })) },
   { path: '/dev/velha', load: () => import('./VelhaLab').then((m) => ({ default: m.VelhaLab })) },
   { path: '/dev/pife', load: () => import('./PifeLab').then((m) => ({ default: m.PifeLab })) },
+  { path: '/dev/ultima', load: () => import('./UltimaLab').then((m) => ({ default: m.UltimaLab })) },
   { path: '/dev/corrida', load: () => import('./RaceLab').then((m) => ({ default: m.RaceLab })) }
 ]

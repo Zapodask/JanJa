@@ -21,7 +21,10 @@ export function GameInvite({ gameId, openedBy, onSit, onLater }: Props) {
   const velha = gameId === 'velha'
   const pife = gameId === 'pife'
   const bruxo = gameId === 'bruxo'
-  const text = bruxo
+  const ultima = gameId === 'ultima'
+  const text = ultima
+    ? `${openedBy} abriu uma mesa de Última Carta`
+    : bruxo
     ? `${openedBy} chamou para um Xadrez de bruxo`
     : pife
     ? `${openedBy} abriu uma mesa de Pife`

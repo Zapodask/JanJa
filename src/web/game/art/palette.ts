@@ -36,6 +36,7 @@ export const PALETTE: Record<string, string> = {
   S: '#C98E66',
   // confete
   c: '#7FB7E6', // azul-céu
+  C: '#4A86BE', // azul das cartas da Última Carta
   // tinta (o runtime multiplica pela cor do jogador): branco e cinza claro
   t: '#FFFFFF',
   T: '#B4B4B4'
